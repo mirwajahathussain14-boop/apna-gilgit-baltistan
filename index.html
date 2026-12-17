@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apna Gilgit Baltistan</title>
+<meta name="claude:search" content="A property listing website for plots and land for sale in Skardu and the Baltistan region. Visitors search and filter plots by area, price in PKR and size in kanal and marla, view photos, and call, WhatsApp or email the agent. The owner and staff add, edit and mark plots sold from a built-in manage panel, with full access for the owner and limited access for staff. Similar to a real estate portal or property classifieds site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0a1d20);--ink:light-dark(#10282b,#e7f1f0);--soft:light-dark(#4d6366,#9db5b4);
+--deep:light-dark(#0b4f56,#0b3a40);--ice:light-dark(#e9f4f3,#112b2f);--line:light-dark(#d5e4e3,#22444a);
+--card:light-dark(#ffffff,#0f2629);--acc:#ff7a3d;--acc2:light-dark(#d9541a,#ff9a66);--ok:#1f8a5b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Outfit,Inter,sans-serif;line-height:1.08;margin:0}
+a{color:inherit}
+img{max-width:100%;display:block}
+button,input,select,textarea{font:inherit;font-size:16px}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(4vw,16px)}
+.band{padding-block:clamp(28px,4vw,56px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:10px;border:1px solid transparent;background:var(--acc);color:#1b0d05;font-weight:600;text-decoration:none}
+.btn.ghost{background:transparent;border-color:var(--line);color:var(--ink)}
+.btn.dark{background:var(--deep);color:#fff}
+.btn.sm{min-height:38px;padding:0 12px;font-size:14px}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+/* nav */
+header.nav{position:sticky;top:0;z-index:20;background:var(--deep);color:#fff}
+header.nav .wrap{display:flex;align-items:center;gap:16px;min-height:64px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font:700 20px Outfit,sans-serif;text-decoration:none;color:#fff;margin-right:auto}
+.logo svg{flex:none}
+header.nav nav{display:flex;gap:4px;flex-wrap:wrap}
+header.nav nav a{color:#d7ecea;text-decoration:none;padding:10px 12px;border-radius:8px;font-weight:500}
+header.nav nav a:hover{background:#ffffff1a;color:#fff}
+#manageBtn{display:none}
+/* hero */
+.hero{position:relative;background:var(--deep);color:#fff;overflow:hidden}
+.hero svg.scene{position:absolute;inset:0;width:100%;height:100%}
+.hero .wrap{position:relative;padding-block:clamp(48px,7vw,96px) clamp(28px,4vw,48px)}
+.hero h1{font-size:clamp(34px,5.4vw,56px);max-width:15ch;text-shadow:0 2px 18px #0006}
+.hero p.lead{max-width:52ch;font-size:18px;color:#e4f2f0;margin:14px 0 26px;text-shadow:0 1px 10px #0007}
+.search{background:var(--card);color:var(--ink);border-radius:16px;padding:16px;box-shadow:0 18px 50px #0005;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:12px;align-items:end}
+.search label,.form label{display:grid;gap:4px;font-size:13px;font-weight:600;color:var(--soft)}
+.search input,.search select,.form input,.form select,.form textarea{width:100%;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.search .kw{grid-column:1/-1}
+.stats{display:flex;gap:28px;flex-wrap:wrap;margin-top:22px;color:#e4f2f0}
+.stats b{display:block;font:700 28px Outfit,sans-serif;color:#fff}
+/* results */
+.bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:18px}
+.bar h2{font-size:clamp(26px,3vw,34px)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{min-height:38px;padding:0 14px;border-radius:99px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:14px;font-weight:500}
+.chip[aria-pressed=true]{background:var(--deep);color:#fff;border-color:var(--deep)}
+.note{font-size:13px;color:var(--soft)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.gal{position:relative;aspect-ratio:4/3;background:var(--ice)}
+.gal .strip{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;height:100%;scrollbar-width:none}
+.gal .strip::-webkit-scrollbar{display:none}
+.gal .strip img{flex:0 0 100%;width:100%;height:100%;object-fit:cover;scroll-snap-align:start}
+.gal .tag{position:absolute;top:10px;left:10px;display:flex;gap:6px;flex-wrap:wrap}
+.pill{font-size:13px;font-weight:600;padding:3px 10px;border-radius:99px;background:#fff;color:#10282b}
+.pill.s{background:#10282bcc;color:#fff}
+.pill.sold{background:#c62828;color:#fff}
+.gal .cnt{position:absolute;bottom:10px;right:10px;font-size:13px;background:#000a;color:#fff;padding:2px 8px;border-radius:99px}
+.gal .nx{position:absolute;top:50%;transform:translateY(-50%);width:36px;height:36px;border-radius:50%;border:0;background:#fffd;color:#10282b;font-size:18px;display:none}
+.gal:hover .nx{display:block}.gal .nx.l{left:8px}.gal .nx.r{right:8px}
+.body{padding:16px;display:grid;gap:6px;flex:1}
+.price{font:700 24px Outfit,sans-serif;color:var(--acc2)}
+.card h3{font-size:18px;font-weight:600}
+.meta{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;color:var(--soft)}
+.acts{display:flex;gap:8px;padding:0 16px 16px;flex-wrap:wrap}
+.acts .btn{flex:1}
+.empty{padding:48px 20px;text-align:center;border:2px dashed var(--line);border-radius:16px;color:var(--soft)}
+/* sell + contact bands */
+.sell{background:var(--ice)}
+.sell .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:32px;align-items:center}
+.sell h2{font-size:clamp(28px,3.4vw,40px)}
+.steps{display:grid;gap:12px;margin:0;padding:0;list-style:none}
+.steps li{display:grid;grid-template-columns:40px 1fr;gap:12px;align-items:start;background:var(--card);border-radius:12px;padding:14px;border:1px solid var(--line)}
+.steps li span{width:40px;height:40px;border-radius:50%;background:var(--deep);color:#fff;display:grid;place-items:center;font:700 18px Outfit,sans-serif}
+footer{background:var(--deep);color:#d7ecea}
+footer .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:24px}
+footer h3{color:#fff;font-size:20px;margin-bottom:8px}
+footer a{color:#fff}
+.cline{display:grid;gap:6px}
+/* modal */
+dialog{border:0;border-radius:18px;padding:0;width:min(920px,calc(100vw - 24px));max-height:calc(100vh - 24px);background:var(--card);color:var(--ink);box-shadow:0 30px 80px #0008}
+dialog::backdrop{background:#041416b3}
+.dlg{padding:20px;display:grid;gap:16px;overflow:auto}
+.dhead{display:flex;justify-content:space-between;gap:12px;align-items:start}
+.x{min-width:44px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:20px}
+.big{aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:var(--ice);position:relative}
+.big .strip{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;height:100%}
+.big .strip img{flex:0 0 100%;height:100%;object-fit:cover;scroll-snap-align:start}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px}
+.facts div{background:var(--ice);border-radius:10px;padding:10px 12px}
+.facts small{display:block;color:var(--soft);font-size:13px}
+.facts b{font-size:16px}
+.desc{white-space:pre-wrap}
+/* manage */
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px}
+.form .full{grid-column:1/-1}
+.form textarea{min-height:110px;resize:vertical}
+.form .chk{display:flex;gap:10px;align-items:flex-start;font-weight:500;color:var(--ink);font-size:15px}
+.form .chk input{width:22px;min-height:22px;height:22px;flex:none;margin-top:2px}
+.thumbs{display:flex;gap:8px;flex-wrap:wrap}
+.thumbs figure{margin:0;position:relative;width:96px;height:72px;border-radius:8px;overflow:hidden;border:1px solid var(--line)}
+.thumbs img{width:100%;height:100%;object-fit:cover}
+.thumbs button{position:absolute;top:2px;right:2px;width:26px;height:26px;border-radius:50%;border:0;background:#000b;color:#fff;font-size:14px}
+.mlist{display:grid;gap:8px}
+.mrow{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:12px;align-items:center;padding:8px;border:1px solid var(--line);border-radius:12px}
+.mrow img{width:72px;height:54px;object-fit:cover;border-radius:8px}
+.mrow .b{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.msg{font-size:14px;padding:10px 12px;border-radius:10px;background:var(--ice)}
+.msg.err{background:#c6282822;color:light-dark(#9b1c1c,#ff9c9c)}
+.legal{border-left:4px solid var(--acc);background:var(--ice);padding:12px 14px;border-radius:8px;font-size:14px}
+@media (prefers-reduced-motion:no-preference){.card{transition:transform .2s,box-shadow .2s}.card:hover{transform:translateY(-3px);box-shadow:0 14px 34px #0b4f5622}}
+@media(max-width:600px){.mrow{grid-template-columns:56px minmax(0,1fr)}.mrow img{width:56px;height:44px}.mrow .b{grid-column:1/-1;justify-content:flex-start}}
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="#top"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="8" fill="#ff7a3d"/><path d="M4 26 13 11l5 8 4-5 8 12Z" fill="#0b4f56"/><path d="m13 11 2.4 4-2.4-1-2 1.6Z" fill="#fff"/></svg><span id="bizName">Apna Gilgit Baltistan</span></a>
+    <nav aria-label="Main">
+      <a href="#listings">Plots for sale</a>
+      <a href="#sell">Sell your plot</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <button class="btn sm" id="manageBtn" type="button">Manage listings</button>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <svg class="scene" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b4f56"/><stop offset="1" stop-color="#3f97a0"/></linearGradient>
+      <linearGradient id="riv" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9fe0e3"/><stop offset="1" stop-color="#5fb8c0"/></linearGradient>
+    </defs>
+    <rect width="1200" height="600" fill="url(#sky)"/>
+    <circle cx="1010" cy="120" r="46" fill="#ffd9b8" opacity=".85"/>
+    <path d="M0 330 140 190 230 260 360 120 470 230 560 160 700 290 820 140 930 240 1050 110 1200 250V600H0Z" fill="#5d9ea4" opacity=".55"/>
+    <path d="M360 120 395 165 372 160 352 178 330 152ZM820 140 852 180 830 176 812 192 792 168ZM1050 110 1085 152 1062 150 1044 166 1022 142Z" fill="#fff" opacity=".9"/>
+    <path d="M0 400 120 300 240 360 380 250 520 350 640 280 780 370 900 290 1040 360 1200 300V600H0Z" fill="#2f7178"/>
+    <path d="M380 250 410 280 392 278 378 292 360 272ZM900 290 925 315 910 314 898 326 882 310Z" fill="#e9f4f3" opacity=".85"/>
+    <path d="M0 470C200 430 360 480 560 455S900 420 1200 450V600H0Z" fill="#c9a77a"/>
+    <path d="M0 515C260 492 420 528 640 505S980 480 1200 500V535C980 520 820 545 640 545S260 528 0 555Z" fill="url(#riv)"/>
+    <path d="M0 560C300 540 600 580 1200 548V600H0Z" fill="#a8875c"/>
+    <g fill="#1f5a3a"><ellipse cx="150" cy="468" rx="22" ry="34"/><ellipse cx="185" cy="474" rx="16" ry="26"/><ellipse cx="1080" cy="452" rx="20" ry="32"/><ellipse cx="1110" cy="460" rx="14" ry="24"/></g>
+    <g fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="6 6" opacity=".8"><path d="M640 470h120l20 22H660Z"/></g>
+    <g fill="#fff" opacity=".9"><circle cx="640" cy="470" r="4"/><circle cx="760" cy="470" r="4"/><circle cx="780" cy="492" r="4"/><circle cx="660" cy="492" r="4"/></g>
+  </svg>
+  <div class="wrap">
+    <h1>Plots for sale across Skardu and Baltistan</h1>
+    <p class="lead">Residential, commercial and farm land from Skardu city to Shigar, Khaplu and Kharmang. See photos and prices, then call or email us directly.</p>
+    <form class="search" id="search" role="search">
+      <label class="kw">Search
+        <input id="q" type="search" placeholder="Try “Satpara”, “lake view” or “main road”">
+      </label>
+      <label>Area<select id="fArea"><option value="">All areas</option></select></label>
+      <label>Plot type<select id="fType"><option value="">Any type</option><option>Residential</option><option>Commercial</option><option>Agricultural</option><option>Hotel / tourism</option></select></label>
+      <label>Min price<select id="fPmin"></select></label>
+      <label>Max price<select id="fPmax"></select></label>
+      <label>Min size<select id="fSmin"></select></label>
+      <label>Max size<select id="fSmax"></select></label>
+      <label>Sort by<select id="fSort"><option value="new">Newest first</option><option value="plo">Price: low to high</option><option value="phi">Price: high to low</option><option value="size">Size: largest first</option></select></label>
+      <button class="btn ghost" type="reset" id="clear" style="background:var(--bg)">Clear filters</button>
+    </form>
+    <div class="stats" id="stats"></div>
+  </div>
+</section>
+
+<section class="band" id="listings">
+  <div class="wrap">
+    <div class="bar">
+      <div><h2 id="rh">Available plots</h2><div class="note" id="rcount">Loading listings…</div></div>
+      <div class="chips" id="chips" role="group" aria-label="Quick area filter"></div>
+    </div>
+    <p class="note" id="sampleNote" hidden>Sample listings for preview only. Replace them with real plots from the Manage listings panel.</p>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section class="band sell" id="sell">
+  <div class="wrap">
+    <div>
+      <h2>Selling land in Baltistan?</h2>
+      <p>We list your plot with clear photos, a fair price and honest details, and send serious buyers straight to you.</p>
+      <a class="btn dark" id="sellCall" href="#contact">Talk to us about listing</a>
+    </div>
+    <ol class="steps">
+      <li><span>1</span><div><b>Share the details</b><br>Location, size in kanal or marla, asking price and your papers (registry, intiqal or fard).</div></li>
+      <li><span>2</span><div><b>Send photos</b><br>Your own photos of the plot, the road and the view. We list only with your permission.</div></li>
+      <li><span>3</span><div><b>Buyers contact us</b><br>We handle calls and emails and arrange site visits with you.</div></li>
+    </ol>
+  </div>
+</section>
+</main>
+
+<footer class="band" id="contact">
+  <div class="wrap">
+    <div>
+      <h3 id="fName">Apna Gilgit Baltistan</h3>
+      <p id="fTag">Land and plots across Skardu, Shigar, Ghanche, Kharmang and Roundu.</p>
+    </div>
+    <div class="cline">
+      <h3>Contact</h3>
+      <div id="fContact"></div>
+    </div>
+    <div>
+      <h3>Before you buy</h3>
+      <p>Always check ownership papers with the local revenue office and visit the plot before paying. Prices are asking prices set by sellers.</p>
+    </div>
+  </div>
+</footer>
+
+<dialog id="dView" aria-label="Plot details"><div class="dlg" id="viewBody"></div></dialog>
+
+<dialog id="dManage" aria-label="Manage listings">
+  <div class="dlg">
+    <div class="dhead"><h2>Manage listings</h2><button class="x" type="button" data-close aria-label="Close">×</button></div>
+    <div class="tabs" role="tablist">
+      <button class="chip" type="button" id="tList" aria-pressed="true">All listings</button>
+      <button class="chip" type="button" id="tNew" aria-pressed="false">Add a plot</button>
+      <button class="chip" type="button" id="tBiz" aria-pressed="false">Business details</button>
+    </div>
+    <p id="roleNote" class="note" style="margin:0"></p>
+    <div id="mMsg" class="msg" hidden></div>
+
+    <div id="pList">
+      <div class="mlist" id="mlist"></div>
+    </div>
+
+    <form class="form" id="pForm" hidden>
+      <h3 class="full" id="formTitle">Add a plot</h3>
+      <label class="full">Title<input id="eTitle" required maxlength="90" placeholder="e.g. 1 kanal corner plot with lake view"></label>
+      <label>Area<input id="eArea" list="areaList" required placeholder="e.g. Hussainabad"></label>
+      <label>Exact location<input id="eLoc" maxlength="120" placeholder="e.g. 200 m from Satpara Road"></label>
+      <label>Plot type<select id="eType"><option>Residential</option><option>Commercial</option><option>Agricultural</option><option>Hotel / tourism</option></select></label>
+      <label>Price (PKR)<input id="ePrice" type="number" min="0" step="1000" required placeholder="e.g. 4500000"></label>
+      <label>Size: kanal<input id="eK" type="number" min="0" step="1" value="0"></label>
+      <label>Size: marla<input id="eM" type="number" min="0" max="19" step="1" value="10"></label>
+      <label>Papers<select id="eDocs"><option>Registry</option><option>Intiqal</option><option>Fard / jamabandi</option><option>Stamp paper</option><option>Under process</option></select></label>
+      <label>Road access<select id="eRoad"><option>Metalled road</option><option>Jeepable track</option><option>Main highway frontage</option><option>No road yet</option></select></label>
+      <label>Status<select id="eStatus"><option value="available">Available</option><option value="sold">Sold</option><option value="hidden">Hidden</option></select></label>
+      <label>Google Maps link (optional)<input id="eMap" type="url" placeholder="https://maps.google.com/..."></label>
+      <label class="full">Description<textarea id="eDesc" maxlength="2000" placeholder="Water, electricity, view, nearby landmarks, distance from Skardu city"></textarea></label>
+      <div class="full">
+        <label>Photos<input id="ePhotos" type="file" accept="image/jpeg,image/png,image/webp" multiple></label>
+        <div class="thumbs" id="eThumbs" style="margin-top:8px"></div>
+      </div>
+      <label class="full">Where this listing came from<input id="eSrc" maxlength="500" placeholder="e.g. Seller called me directly, or Facebook post by the owner"></label>
+      <label class="chk full"><input type="checkbox" id="eConsent"> The seller agreed to this listing and to these photos being shown on my website.</label>
+      <div class="full" style="display:flex;gap:10px;flex-wrap:wrap">
+        <button class="btn" type="submit" id="eSave">Save listing</button>
+        <button class="btn ghost" type="button" id="eCancel">Cancel</button>
+      </div>
+    </form>
+
+    <form class="form" id="pBiz" hidden>
+      <p class="full note">These details appear on every listing's Call, WhatsApp and Email buttons and in the footer.</p>
+      <label class="full">Business name<input id="bName" maxlength="60" placeholder="Your business name"></label>
+      <label>Phone for calls<input id="bPhone" type="tel" maxlength="20" placeholder="e.g. +92 3xx xxxxxxx"></label>
+      <label>WhatsApp number<input id="bWa" type="tel" maxlength="20" placeholder="e.g. +92 3xx xxxxxxx"></label>
+      <label class="full">Email<input id="bEmail" type="email" maxlength="80" placeholder="you@example.com"></label>
+      <label class="full">Short line about you<input id="bTag" maxlength="140" placeholder="Land and plots across Skardu and Baltistan"></label>
+      <div class="full"><button class="btn" type="submit">Save business details</button></div>
+    </form>
+  </div>
+</dialog>
+<datalist id="areaList"></datalist>
+
+<script type="application/json" id="snap">{"biz": {"name": "Apna Gilgit Baltistan", "phone": "0341-0019614", "wa": "0341-0019614", "email": "mirwajahathussain14@gmail.com", "tag": "Plots and land across Skardu and Baltistan. CEO: Wajahat Hussain."}, "listings": null}</script>
+<script>
+{
+const AREAS=["Skardu City","Hussainabad","Satpara Road","Sundus","Kachura","Gamba","Shigar","Khaplu","Kharmang","Roundu"];
+const SAMPLES=[
+ {id:"s1",sample:true,title:"10 marla residential plot near Hussainabad mosque",area:"Hussainabad",loc:"Off Hussainabad main road",type:"Residential",price:4500000,marla:10,docs:"Registry",road:"Metalled road",status:"available",desc:"Level plot in a settled neighbourhood. Electricity pole at the corner, water line 50 m away. About 10 minutes from Skardu bazaar.",created:8},
+ {id:"s2",sample:true,title:"1 kanal plot on Satpara Road with mountain view",area:"Satpara Road",loc:"3 km from Skardu city",type:"Residential",price:11000000,marla:20,docs:"Intiqal",road:"Metalled road",status:"available",desc:"Open views of the Deosai side ridges. Quiet area with new houses being built nearby.",created:7},
+ {id:"s3",sample:true,title:"4 kanal commercial land on Skardu–Shigar road",area:"Sundus",loc:"Main highway frontage",type:"Commercial",price:35000000,marla:80,docs:"Registry",road:"Main highway frontage",status:"available",desc:"Long frontage on the main road, suited to a showroom, petrol pump or guest house.",created:6},
+ {id:"s4",sample:true,title:"2 kanal hotel site near Lower Kachura lake",area:"Kachura",loc:"Walking distance to the lake",type:"Hotel / tourism",price:24000000,marla:40,docs:"Fard / jamabandi",road:"Metalled road",status:"available",desc:"Popular tourist area. Fruit trees on the plot. Good for a guest house or small hotel.",created:5},
+ {id:"s5",sample:true,title:"8 kanal apricot orchard in Shigar valley",area:"Shigar",loc:"Near Shigar Fort road",type:"Agricultural",price:16000000,marla:160,docs:"Registry",road:"Jeepable track",status:"available",desc:"Established apricot and apple trees with water channel (kuhl) rights. Ideal for farming or a farmhouse.",created:4},
+ {id:"s6",sample:true,title:"5 marla plot close to Yadgar Chowk",area:"Skardu City",loc:"Central Skardu",type:"Residential",price:3800000,marla:5,docs:"Stamp paper",road:"Metalled road",status:"available",desc:"Small plot in the city centre, close to markets, schools and the hospital.",created:3},
+ {id:"s7",sample:true,title:"1 kanal 10 marla plot in Khaplu",area:"Khaplu",loc:"Below Khaplu Palace road",type:"Residential",price:7500000,marla:30,docs:"Intiqal",road:"Metalled road",status:"available",desc:"Terraced land with river views in Ghanche district.",created:2},
+ {id:"s8",sample:true,title:"3 kanal plot near Skardu airport road",area:"Gamba",loc:"5 minutes from the airport",type:"Commercial",price:12500000,marla:60,docs:"Registry",road:"Metalled road",status:"sold",desc:"Flat land on the airport approach, suited to warehouses or a hotel.",created:1}
+];
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let SNAP={};try{SNAP=JSON.parse(document.getElementById("snap").textContent)||{}}catch{}
+let list=[],usingSamples=true,biz=SNAP.biz||{},db=null,assets=null,user=null,role=null,me=null,editing=null,photos=[],area="";
+
+const pkr=n=>{n=+n||0;if(n>=1e7)return"PKR "+(+(n/1e7).toFixed(2))+" crore";if(n>=1e5)return"PKR "+(+(n/1e5).toFixed(1))+" lakh";return"PKR "+n.toLocaleString("en-PK")};
+const size=m=>{m=+m||0;const k=Math.floor(m/20),r=m%20;return[k?k+" kanal":"",r?r+" marla":""].filter(Boolean).join(" ")||"0 marla"};
+const phoneDigits=p=>{let d=String(p||"").replace(/\D/g,"");if(d.startsWith("0"))d="92"+d.slice(1);return d};
+
+/* procedural sample photos */
+function art(seed,v){
+  let h=0;for(const c of seed+v)h=(h*31+c.charCodeAt(0))>>>0;
+  const r=n=>{h=(h*1103515245+12345)>>>0;return h%n};
+  const sky=["#2f7f8a","#3b8fb0","#c98a5a","#5a7fa8"][v%4],far=["#6fa3ad","#7aa9c4","#b88a6f","#7f93b5"][v%4];
+  const p=(y,a)=>{let d="M0 "+y;for(let x=0;x<=400;x+=40+r(40))d+=" L"+x+" "+(y-r(a));return d+" L400 300 L0 300Z"};
+  const s=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${sky}"/><stop offset="1" stop-color="#e9f4f3"/></linearGradient></defs><rect width="400" height="300" fill="url(#g)"/><path d="${p(150,90)}" fill="${far}"/><path d="${p(195,60)}" fill="#3f7a6e"/><rect y="215" width="400" height="85" fill="#c9a77a"/><path d="M${60+r(60)} 235h${160+r(60)}l30 40H${40+r(40)}Z" fill="#d9bc8f" stroke="#fff" stroke-width="2" stroke-dasharray="6 5"/>${Array.from({length:3+r(3)},()=>`<ellipse cx="${r(400)}" cy="${222+r(16)}" rx="${8+r(6)}" ry="${14+r(10)}" fill="#2e6b45"/>`).join("")}</svg>`;
+  return"data:image/svg+xml,"+encodeURIComponent(s);
+}
+const imgs=l=>{const a=(l.photos||[]).filter(id=>/^[\w-]+$/.test(id)).map(id=>"/_blob/"+id);return a.length?a:[0,1,2].map(i=>art(l.id||"x",i))};
+
+/* filter options */
+const PRICES=[0,2e6,5e6,1e7,2e7,5e7,1e8];
+const SIZES=[0,5,10,20,40,80,160];
+$("fPmin").innerHTML=PRICES.map(p=>`<option value="${p}">${p?pkr(p):"No min"}</option>`).join("");
+$("fPmax").innerHTML=[`<option value="0">No max</option>`,...PRICES.slice(1).map(p=>`<option value="${p}">${pkr(p)}</option>`)].join("");
+$("fSmin").innerHTML=SIZES.map(s=>`<option value="${s}">${s?size(s):"No min"}</option>`).join("");
+$("fSmax").innerHTML=[`<option value="0">No max</option>`,...SIZES.slice(1).map(s=>`<option value="${s}">${size(s)}</option>`)].join("");
+
+function areas(){return[...new Set([...AREAS,...list.map(l=>l.area).filter(Boolean)])]}
+function fillAreas(){
+  const cur=$("fArea").value,all=areas();
+  $("fArea").innerHTML=`<option value="">All areas</option>`+all.map(a=>`<option>${esc(a)}</option>`).join("");
+  $("fArea").value=all.includes(cur)?cur:"";
+  $("areaList").innerHTML=all.map(a=>`<option value="${esc(a)}">`).join("");
+  const used=[...new Set(list.filter(l=>l.status!=="hidden").map(l=>l.area))].slice(0,7);
+  $("chips").innerHTML=[`<button class="chip" type="button" data-a="" aria-pressed="${!area}">All</button>`,...used.map(a=>`<button class="chip" type="button" data-a="${esc(a)}" aria-pressed="${area===a}">${esc(a)}</button>`)].join("");
+}
+
+function contactBtns(l,big){
+  const t=encodeURIComponent("Hello, I'm interested in the plot: "+(l?.title||"")),out=[];
+  if(biz.phone)out.push(`<a class="btn${big?"":" sm"}" href="tel:${esc(biz.phone.replace(/[^\d+]/g,""))}">Call ${big?esc(biz.phone):""}</a>`);
+  if(biz.wa)out.push(`<a class="btn dark${big?"":" sm"}" href="https://wa.me/${phoneDigits(biz.wa)}?text=${t}" target="_blank" rel="noopener">WhatsApp</a>`);
+  if(biz.email)out.push(`<a class="btn ghost${big?"":" sm"}" href="mailto:${esc(biz.email)}?subject=${encodeURIComponent("Plot enquiry: "+(l?.title||""))}">Email${big?" "+esc(biz.email):""}</a>`);
+  if(!out.length)out.push(`<span class="note">Contact details will appear here once added.</span>`);
+  return out.join("");
+}
+
+function render(){
+  const q=$("q").value.trim().toLowerCase(),fa=$("fArea").value||area,ft=$("fType").value;
+  const pmin=+$("fPmin").value,pmax=+$("fPmax").value,smin=+$("fSmin").value,smax=+$("fSmax").value,so=$("fSort").value;
+  let r=list.filter(l=>l.status!=="hidden"&&(!fa||l.area===fa)&&(!ft||l.type===ft)&&l.price>=pmin&&(!pmax||l.price<=pmax)&&l.marla>=smin&&(!smax||l.marla<=smax)&&(!q||[l.title,l.area,l.loc,l.desc,l.type].join(" ").toLowerCase().includes(q)));
+  const avail=x=>x.status==="sold"?1:0;
+  r.sort((a,b)=>avail(a)-avail(b)||(so==="plo"?a.price-b.price:so==="phi"?b.price-a.price:so==="size"?b.marla-a.marla:(b.created||0)-(a.created||0)));
+  $("rcount").textContent=r.length+" of "+list.filter(l=>l.status!=="hidden").length+" plots"+(fa?" in "+fa:"");
+  $("rh").textContent=fa?"Plots in "+fa:"Available plots";
+  $("sampleNote").hidden=!list.some(l=>l.sample);
+  $("grid").innerHTML=r.length?r.map(l=>{const im=imgs(l);return`<article class="card">
+    <div class="gal"><div class="strip">${im.map((s,i)=>`<img src="${esc(s)}" alt="Photo ${i+1} of ${esc(l.title)}" loading="lazy">`).join("")}</div>
+      <div class="tag"><span class="pill">${esc(l.type)}</span>${l.status==="sold"?'<span class="pill sold">Sold</span>':""}${l.sample?'<span class="pill s">Sample</span>':""}</div>
+      ${im.length>1?`<button class="nx l" type="button" data-nx="-1" aria-label="Previous photo">‹</button><button class="nx r" type="button" data-nx="1" aria-label="Next photo">›</button><span class="cnt">${im.length} photos</span>`:""}</div>
+    <div class="body"><div class="price">${pkr(l.price)}</div><h3>${esc(l.title)}</h3>
+      <div class="meta"><span>${esc(l.area)}</span><span>${size(l.marla)}</span><span>${esc(l.docs||"")}</span></div></div>
+    <div class="acts"><button class="btn ghost sm" type="button" data-view="${esc(l.id)}">View details</button>${l.status==="sold"?"":contactBtns(l)}</div></article>`}).join("")
+    :`<div class="empty" style="grid-column:1/-1"><b>No plots match these filters.</b><br>Try a wider price or size range, or clear the filters.</div>`;
+  const av=list.filter(l=>l.status==="available");
+  $("stats").innerHTML=av.length?`<div><b>${av.length}</b>plots available</div><div><b>${new Set(av.map(l=>l.area)).size}</b>areas covered</div><div><b>${pkr(Math.min(...av.map(l=>l.price))).replace("PKR ","")}</b>starting price</div>`:"";
+}
+
+function view(id){
+  const l=list.find(x=>x.id===id);if(!l)return;const im=imgs(l);
+  const map=/^https:\/\//.test(l.map||"")?`<a class="btn ghost" href="${esc(l.map)}" target="_blank" rel="noopener">Open in Google Maps</a>`:"";
+  $("viewBody").innerHTML=`<div class="dhead"><div><div class="price">${pkr(l.price)}</div><h2 style="font-size:clamp(22px,3vw,30px)">${esc(l.title)}</h2>${l.sample?'<span class="note">Sample listing</span>':""}</div><button class="x" type="button" data-close aria-label="Close">×</button></div>
+   <div class="big"><div class="strip">${im.map((s,i)=>`<img src="${esc(s)}" alt="Photo ${i+1}">`).join("")}</div>${im.length>1?`<button class="nx l" style="display:block" type="button" data-nx="-1" aria-label="Previous photo">‹</button><button class="nx r" style="display:block" type="button" data-nx="1" aria-label="Next photo">›</button>`:""}</div>
+   <div class="facts"><div><small>Area</small><b>${esc(l.area)}</b></div><div><small>Location</small><b>${esc(l.loc||"Ask us")}</b></div><div><small>Size</small><b>${size(l.marla)}</b></div><div><small>Type</small><b>${esc(l.type)}</b></div><div><small>Papers</small><b>${esc(l.docs||"Ask us")}</b></div><div><small>Road access</small><b>${esc(l.road||"Ask us")}</b></div><div><small>Price per marla</small><b>${pkr(Math.round(l.price/Math.max(1,l.marla)))}</b></div><div><small>Status</small><b>${l.status==="sold"?"Sold":"Available"}</b></div></div>
+   ${l.desc?`<p class="desc" style="margin:0">${esc(l.desc)}</p>`:""}
+   <div style="display:flex;gap:10px;flex-wrap:wrap">${l.status==="sold"?'<span class="note">This plot has been sold. Contact us for similar plots.</span>'+contactBtns(null,true):contactBtns(l,true)}${map}</div>
+   ${biz.phone||biz.email?`<p class="note" style="margin:0">${[biz.phone&&"Phone: "+esc(biz.phone),biz.email&&"Email: "+esc(biz.email)].filter(Boolean).join(" · ")}</p>`:""}`;
+  $("dView").showModal();
+}
+
+function applyBiz(){
+  const n=biz.name||"Apna Gilgit Baltistan";$("bizName").textContent=n;$("fName").textContent=n;
+  $("fTag").textContent=biz.tag||"Land and plots across Skardu, Shigar, Ghanche, Kharmang and Roundu.";
+  $("fContact").innerHTML=(biz.phone||biz.email||biz.wa)?[biz.phone&&`<span>Phone: <a href="tel:${esc(biz.phone.replace(/[^\d+]/g,""))}">${esc(biz.phone)}</a></span>`,biz.wa&&`<span>WhatsApp: <a href="https://wa.me/${phoneDigits(biz.wa)}" target="_blank" rel="noopener">${esc(biz.wa)}</a></span>`,biz.email&&`<span>Email: <a href="mailto:${esc(biz.email)}">${esc(biz.email)}</a></span>`].filter(Boolean).join(""):`<span>Phone and email coming soon.</span>`;
+  for(const[k,i]of[["name","bName"],["phone","bPhone"],["wa","bWa"],["email","bEmail"],["tag","bTag"]])if(document.activeElement!==$(i))$(i).value=biz[k]||"";
+}
+
+/* events */
+for(const id of["q","fArea","fType","fPmin","fPmax","fSmin","fSmax","fSort"])$(id).addEventListener(id==="q"?"input":"change",()=>{if(id==="fArea")area=$("fArea").value;fillAreas();render()});
+$("search").addEventListener("submit",e=>{e.preventDefault();location.hash="listings"});
+$("search").addEventListener("reset",()=>setTimeout(()=>{area="";fillAreas();render()}));
+document.addEventListener("click",e=>{
+  const t=e.target.closest("button,a");if(!t)return;
+  if(t.dataset.a!==undefined){area=t.dataset.a;$("fArea").value=area;fillAreas();render()}
+  if(t.dataset.view)view(t.dataset.view);
+  if(t.dataset.nx){const s=t.parentElement.querySelector(".strip");s.scrollBy({left:s.clientWidth*+t.dataset.nx,behavior:"smooth"})}
+  if(t.hasAttribute("data-close"))t.closest("dialog").close();
+});
+for(const d of document.querySelectorAll("dialog"))d.addEventListener("click",e=>{if(e.target===d)d.close()});
+document.addEventListener("keydown",e=>{const d=document.querySelector("dialog[open] .big .strip");if(d&&(e.key==="ArrowLeft"||e.key==="ArrowRight"))d.scrollBy({left:d.clientWidth*(e.key==="ArrowLeft"?-1:1),behavior:"smooth"})});
+
+/* manage panel */
+const msg=(t,err)=>{const m=$("mMsg");m.hidden=!t;m.textContent=t||"";m.className="msg"+(err?" err":"")};
+function tab(n){for(const[b,p]of[["tList","pList"],["tNew","pForm"],["tBiz","pBiz"]]){$(b).setAttribute("aria-pressed",b===n);$(p).hidden=b!==n}}
+function mlist(){
+  const real=list.filter(l=>!l.sample);
+  $("mlist").innerHTML=(list.length?list.map(l=>`<div class="mrow"><img src="${esc(imgs(l)[0])}" alt=""><div><b>${esc(l.title)}</b><div class="note">${pkr(l.price)} · ${esc(l.area)} · ${size(l.marla)} · ${l.status==="sold"?"Sold":l.status==="hidden"?"Hidden":"Available"}${l.sample?" · Sample":""}${l.draft&&l.status==="hidden"?" · Draft found online, contact seller first":""}${!l.sample&&!l.consent?" · Seller consent not ticked":""}<span data-by="${esc(l.updatedBy||l.addedBy||"")}"></span></div></div>
+    <div class="b"><button class="btn ghost sm" type="button" data-edit="${esc(l.id)}">Edit</button><button class="btn ghost sm" type="button" data-sold="${esc(l.id)}">${l.status==="sold"?"Mark available":"Mark sold"}</button>${role==="full"?`<button class="btn ghost sm" type="button" data-del="${esc(l.id)}">Delete</button>`:""}</div></div>`).join("")
+    :`<div class="empty">No listings yet. Use “Add a plot” to create your first one.</div>`)+(role==="full"&&list.some(l=>l.sample)?`<div style="margin-top:8px"><button class="btn ghost sm" type="button" id="delSamples">Delete all sample listings</button></div>`:"");
+  if(!real.length&&list.length&&role==="full")msg("These are sample listings. Edit them or delete them once you add your own plots.");
+  names();
+}
+async function names(){
+  if(role!=="full"||!user?.profiles)return;
+  const els=[...$("mlist").querySelectorAll("[data-by]")].filter(e=>e.dataset.by),ids=[...new Set(els.map(e=>e.dataset.by))];
+  if(!ids.length)return;
+  let ps={};try{ps=await user.profiles(ids)||{}}catch{}
+  for(const e of els)e.textContent=" · Last saved by "+(e.dataset.by===me?"you":(ps[e.dataset.by]?.name||"a team member"));
+}
+function openForm(l){
+  editing=l?l.id:null;$("formTitle").textContent=l?"Edit plot":"Add a plot";
+  $("eTitle").value=l?.title||"";$("eArea").value=l?.area||"";$("eLoc").value=l?.loc||"";$("eType").value=l?.type||"Residential";
+  $("ePrice").value=l?.price||"";$("eK").value=l?Math.floor(l.marla/20):0;$("eM").value=l?l.marla%20:10;
+  $("eDocs").value=l?.docs||"Registry";$("eRoad").value=l?.road||"Metalled road";$("eStatus").value=l?.status||"available";
+  $("eMap").value=l?.map||"";$("eDesc").value=l?.desc||"";$("eSrc").value=l?.source||"";$("eConsent").checked=!!l?.consent;
+  photos=[...(l?.photos||[])];thumbs();tab("tNew");
+}
+function thumbs(){$("eThumbs").innerHTML=photos.map((id,i)=>`<figure><img src="/_blob/${esc(id)}" alt="Photo ${i+1}"><button type="button" data-rm="${i}" aria-label="Remove photo">×</button></figure>`).join("")||`<span class="note">No photos yet. Listings without photos show an illustration.</span>`}
+$("eThumbs").addEventListener("click",e=>{const b=e.target.closest("[data-rm]");if(b){photos.splice(+b.dataset.rm,1);thumbs()}});
+$("ePhotos").addEventListener("change",async e=>{
+  if(!assets)return msg("Photo upload isn't available here.",true);
+  const files=[...e.target.files];$("eSave").disabled=true;
+  for(const[i,f]of files.entries()){msg(`Uploading photo ${i+1} of ${files.length}…`);try{const a=await assets.upload(f);photos.push(a.id);thumbs()}catch(err){msg("Could not upload "+f.name+": "+(err?.message||err),true)}}
+  $("eSave").disabled=false;e.target.value="";if(!$("mMsg").classList.contains("err"))msg("");
+});
+$("pForm").addEventListener("submit",async e=>{
+  e.preventDefault();if(!db)return msg("Saving isn't available here.",true);
+  const marla=(+$("eK").value||0)*20+(+$("eM").value||0);
+  if(!marla)return msg("Please enter the plot size.",true);
+  const old=list.find(l=>l.id===editing);
+  const rec={id:editing||"p"+Date.now().toString(36)+Math.random().toString(36).slice(2,6),title:$("eTitle").value.trim(),area:$("eArea").value.trim(),loc:$("eLoc").value.trim(),type:$("eType").value,price:+$("ePrice").value||0,marla,docs:$("eDocs").value,road:$("eRoad").value,status:$("eStatus").value,map:$("eMap").value.trim(),desc:$("eDesc").value.trim(),photos,source:$("eSrc").value.trim(),consent:$("eConsent").checked,sample:false,addedBy:old&&!old.sample?(old.addedBy||null):me,updatedBy:me,created:old?.created&&!old.sample?old.created:Date.now(),updated:Date.now()};
+  try{await db.doc("listings/"+rec.id).set(rec);msg(editing?"Listing updated.":"Listing added.");e.target.reset();photos=[];editing=null;tab("tList")}catch(err){msg("Could not save: "+(err?.message||err),true)}
+});
+$("eCancel").addEventListener("click",()=>{editing=null;tab("tList")});
+$("pBiz").addEventListener("submit",async e=>{
+  e.preventDefault();if(!db||role!=="full")return;
+  const b={name:$("bName").value.trim(),phone:$("bPhone").value.trim(),wa:$("bWa").value.trim(),email:$("bEmail").value.trim(),tag:$("bTag").value.trim()};
+  try{await db.doc("settings/business").set(b);msg("Business details saved.")}catch(err){msg("Could not save: "+(err?.message||err),true)}
+});
+let pendingDel=null;
+$("mlist").addEventListener("click",async e=>{
+  const t=e.target.closest("button");if(!t||!db)return;
+  if(t.dataset.edit)openForm(list.find(l=>l.id===t.dataset.edit));
+  if(t.dataset.sold){const l=list.find(x=>x.id===t.dataset.sold);try{await db.doc("listings/"+l.id).set({...l,status:l.status==="sold"?"available":"sold",updated:Date.now(),updatedBy:me})}catch(err){msg("Could not update: "+(err?.message||err),true)}}
+  if(t.dataset.del&&role==="full"){if(pendingDel!==t.dataset.del){pendingDel=t.dataset.del;t.textContent="Tap again to delete";return}pendingDel=null;try{await db.doc("listings/"+t.dataset.del).delete();msg("Listing deleted.")}catch(err){msg("Could not delete: "+(err?.message||err),true)}}
+  if(t.id==="delSamples"&&role==="full"){if(pendingDel!=="samples"){pendingDel="samples";t.textContent="Tap again to delete all samples";return}pendingDel=null;for(const l of list.filter(x=>x.sample))await db.doc("listings/"+l.id).delete().catch(()=>{});msg("Sample listings deleted.")}
+});
+$("tList").addEventListener("click",()=>tab("tList"));$("tNew").addEventListener("click",()=>openForm(null));$("tBiz").addEventListener("click",()=>tab("tBiz"));
+$("manageBtn").addEventListener("click",()=>{msg("");$("tBiz").hidden=role!=="full";$("roleNote").textContent=role==="full"?"Full access: you can add, edit and delete plots and change business details.":"Staff access: you can add and edit plots and mark them sold. Only the owner can delete plots or change business details.";mlist();tab("tList");$("dManage").showModal()});
+
+/* start: samples until shared data arrives */
+list=Array.isArray(SNAP.listings)&&SNAP.listings.length?SNAP.listings:SAMPLES.slice();fillAreas();render();applyBiz();
+(async()=>{
+  try{db=await window.claude?.use?.("db")}catch{db=null}
+  if(!db)return;
+  const timer=setTimeout(()=>{if(usingSamples)$("rcount").textContent="Still loading listings…"},10000);
+  db.collection("listings").onSnapshot(s=>{
+    clearTimeout(timer);
+    if(s.metadata?.fromCache&&!s.docs.length)return;
+    usingSamples=false;list=s.docs.map(d=>({...d.data(),id:d.data().id||d.id}));
+    fillAreas();render();if($("dManage").open)mlist();
+  },err=>{clearTimeout(timer);$("rcount").textContent="Could not load the latest listings. Showing samples."});
+  db.doc("settings/business").onSnapshot(s=>{biz=s.exists?{...s.data()}:{};applyBiz();render()},()=>{});
+  try{user=await window.claude.use("user")}catch{user=null}
+  const full=user?await user.canEdit().catch(()=>false):false;
+  const write=full||(user?await user.can("data.write").catch(()=>null):null)===true;
+  role=full?"full":write?"staff":null;
+  if(!role)return;
+  try{me=await user.id()}catch{me=null}
+  try{assets=await window.claude.use("assets")}catch{assets=null}
+  $("manageBtn").style.display="inline-flex";
+})();
+}
+</script>
+</body>
+</html>
