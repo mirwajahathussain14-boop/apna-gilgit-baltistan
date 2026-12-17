@@ -38,6 +38,7 @@ header.nav nav{display:flex;gap:4px;flex-wrap:wrap}
 header.nav nav a{color:#d7ecea;text-decoration:none;padding:10px 12px;border-radius:8px;font-weight:500}
 header.nav nav a:hover{background:#ffffff1a;color:#fff}
 #manageBtn{display:none}
+.topbar{background:#08393e;color:#d7ecea;font-size:14px}.topbar .wrap{display:flex;flex-wrap:wrap;gap:4px 18px;justify-content:flex-end;padding-block:6px}.topbar a{color:#fff;text-decoration:none}.topbar a:hover{text-decoration:underline}
 /* hero */
 .hero{position:relative;background:var(--deep);color:#fff;overflow:hidden}
 .hero svg.scene{position:absolute;inset:0;width:100%;height:100%}
@@ -126,6 +127,7 @@ dialog::backdrop{background:#041416b3}
 </style>
 </head>
 <body>
+<div class="topbar"><div class="wrap" id="topbar"></div></div>
 <header class="nav">
   <div class="wrap">
     <a class="logo" href="#top"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="8" fill="#ff7a3d"/><path d="M4 26 13 11l5 8 4-5 8 12Z" fill="#0b4f56"/><path d="m13 11 2.4 4-2.4-1-2 1.6Z" fill="#fff"/></svg><span id="bizName">Apna Gilgit Baltistan</span></a>
@@ -374,6 +376,7 @@ function view(id){
 
 function applyBiz(){
   const n=biz.name||"Apna Gilgit Baltistan";$("bizName").textContent=n;$("fName").textContent=n;
+  $("topbar").innerHTML=[biz.phone&&`<span>Call: <a href="tel:${esc(biz.phone.replace(/[^\d+]/g,""))}">${esc(biz.phone)}</a></span>`,biz.email&&`<span>Email: <a href="mailto:${esc(biz.email)}">${esc(biz.email)}</a></span>`].filter(Boolean).join("");
   $("fTag").textContent=biz.tag||"Land and plots across Skardu, Shigar, Ghanche, Kharmang and Roundu.";
   $("fContact").innerHTML=(biz.phone||biz.email||biz.wa)?[biz.phone&&`<span>Phone: <a href="tel:${esc(biz.phone.replace(/[^\d+]/g,""))}">${esc(biz.phone)}</a></span>`,biz.wa&&`<span>WhatsApp: <a href="https://wa.me/${phoneDigits(biz.wa)}" target="_blank" rel="noopener">${esc(biz.wa)}</a></span>`,biz.email&&`<span>Email: <a href="mailto:${esc(biz.email)}">${esc(biz.email)}</a></span>`].filter(Boolean).join(""):`<span>Phone and email coming soon.</span>`;
   for(const[k,i]of[["name","bName"],["phone","bPhone"],["wa","bWa"],["email","bEmail"],["tag","bTag"]])if(document.activeElement!==$(i))$(i).value=biz[k]||"";
